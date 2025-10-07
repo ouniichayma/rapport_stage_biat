@@ -1,0 +1,330 @@
+\chapter{Cadre du projet}
+
+
+% Une section
+
+% Exemple d'une section qui porte une référence à une bibliographie
+% NB: il faut bien suivre le syntaxe pour ne pas tomber dans le cas où il y a une référence dans la table des matières.
+
+\section*{Introduction}
+
+L’objectif de ce chapitre est de mettre le projet dans son cadre général. Nous commençons par une
+présentation de l’organisme d’accueil et le cadre général du travail. Ensuite, nous critiquerons
+l’existant et puis, nous présenterons la solution proposée et le choix de la méthode de conception.
+
+
+
+\section[Présentation de l’entreprise ]{Présentation de l’entreprise}
+
+
+La \textbf{BIAT IT} est la filiale technologique de la \textbf{Banque Internationale Arabe de Tunisie (BIAT)}, dédiée à l’accompagnement de la transformation digitale du groupe. Sa mission est de \textit{concevoir, développer, intégrer et maintenir} les solutions informatiques supportant les activités bancaires et l’expérience client.
+
+\subsection*{Missions principales}
+\begin{itemize}[left=0pt, itemsep=2pt]
+    \item \textbf{Développement et intégration} de solutions bancaires (applications web et mobiles, plateformes métier).
+    \item \textbf{Infrastructure \& sécurité} : systèmes, réseaux, continuité d’activité et protection des données.
+    \item \textbf{Innovation digitale} : banque en ligne, mobile banking, moyens de paiement et services omnicanaux.
+    \item \textbf{Support \& maintenance} : assistance, supervision, qualité de service et amélioration continue.
+\end{itemize}
+
+\subsection*{Valeur ajoutée}
+Une équipe pluridisciplinaire d’ingénieurs et d’experts IT assure la \textbf{fiabilité}, la \textbf{sécurité} et la \textbf{performance} des systèmes d’information, en alignement avec les \textbf{normes internationales} et la \textbf{réglementation} du secteur bancaire.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\linewidth]{img/biat-it (1).pdf}
+    \caption{Logo / visuel institutionnel de BIAT IT.}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\section{Cadre général du projet} 
+   Le projet consiste à concevoir une plateforme web complète dédiée à la gestion digitalisée des services bancaires BIAT. L'objectif est de moderniser le processus d'ouverture de comptes, de validation des dossiers clients et de supervision hiérarchique, tout en intégrant des technologies avancées telles que l'intelligence artificielle pour la vérification OCR des documents et la signature électronique. L'application se veut un outil performant pour les clients particuliers, mais aussi pour les équipes commerciales et les administrateurs du réseau bancaire.
+    
+    \subsection{Étude de l’existant}
+        \subsubsection{Analyse des solutions existantes}
+  
+
+      Actuellement, plusieurs banques tunisiennes et internationales proposent des solutions de digitalisation, mais elles présentent souvent des limites en termes d'intégration complète des workflows métier, de gestion multi-rôles et d'automatisation intelligente. Par ailleurs, les processus non digitalisés traditionnels persistent dans de nombreuses institutions, entraînant des inefficacités opérationnelles significatives.
+        
+        \subsubsection{Description et critique des solutions existantes}
+         
+      \subparagraph{ Voici trois exemples de solutions bancaires digitales :}\hfill
+        
+Pour bien mener notre étude, nous avons consulter quelques sites présentant le
+même concept. Nous en citons :
+
+
+\textcolor{blue}{Processus Non Digitalisés Traditionnels}
+La majorité des banques tunisiennes maintiennent des processus manuels d'ouverture de compte avec présence physique obligatoire en agence.
+
+Les points faibles :
+\begin{itemize}[label=$\circ$]
+\item Délais de traitement prolongés (5-10 jours ouvrables)
+\item Taux d'erreur de saisie manuelle élevé (25%)
+\item Coûts opérationnels importants (photocopies, archivage physique)
+\item Absence totale de traçabilité en temps réel des dossiers
+\item Risques de perte ou d'égarement des documents physiques
+\item Expérience client médiocre avec multiples déplacements requis
+\item Impossibilité de vérification automatique par OCR des documents
+\item Reporting fastidieux par extraction manuelle des données
+\item Limitations géographiques d'accès aux services
+\end{itemize}
+
+\textcolor{blue}{Banque Zitouna - Solution Digital Banking}
+(URL : https://www.banquezitouna.com/digital-banking/)
+
+La Banque Zitouna propose une plateforme digitale avec ouverture de compte en ligne et services bancaires de base.
+
+Les points faibles :
+\begin{itemize}[label=$\circ$]
+\item Absence de workflow de validation multi-niveaux (commercial → chef d'agence → admin)
+\item Pas de système intégré de vérification OCR des documents d'identité
+\item Interface limitée pour la gestion d'équipe et la supervision hiérarchique
+\item Reporting analytique restreint pour les administrateurs
+\end{itemize}
+
+\begin{figure}[htpb]
+
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/banque-zitouna-digital (1).pdf}
+    \caption{Interface digitale Banque Zitouna}
+
+
+\label{fig:banque_zitouna}
+\end{figure}
+
+\textcolor{blue}{Attijari Bank - E-Services}
+(URL : https://www.attijaribank.com.tn/espace-client/)
+
+Attijari Bank propose des services en ligne avec une interface client avancée et des fonctionnalités de gestion de compte.
+
+Les points faibles :
+\begin{itemize}[label=$\circ$]
+\item Workflow de validation manuel sans automatisation
+\item Pas d'intégration de technologies IA pour le matching documentaire
+\item Gestion des rôles internes limitée aux fonctionnalités basiques
+\item Absence de système de reporting complet avec génération PDF automatisée
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+\begin{figure}[htpb]
+
+    \includegraphics[width=0.8\linewidth]{img/attijari.pdf}
+    \caption{Interface digitale Attijari Bank }
+
+
+\label{fig:Attijari Bank }
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Solution proposée}
+
+La solution proposée consiste à développer une plateforme centralisée spécifiquement adaptée aux besoins du réseau BIAT, intégrant un workflow complet de gestion des dossiers clients avec validation multi-niveaux, un système de vérification OCR avancé pour les documents d'identité, une signature électronique sécurisée, et un reporting enterprise complet avec génération automatisée de documents PDF. Cette solution vise à combler les lacunes des processus non digitalisés tout en surpassant les limitations des solutions digitales existantes.
+
+
+
+
+
+\section{Méthodologie de travail et langage de modélisation}
+\subsection{Les méthodes de travail traditionnelles VS agile}
+\subsubsection{Les Méthodes de travail traditionnelles :}
+
+Les méthodes traditionnelles de gestion de projets (en cascade,par exemple)\cite{webArticle1} se basent sur une spécification initiale très précise des besoins, leur réalisation, puis sur un rendu final dont chaque
+participant dans la réalisation du projet doit terminer toute sa tâche avant de la transférer au
+suivant, donc pas vraiment de retour en arrière possible. C’est pour ces raisons que notre choix s’est
+orienté vers les méthodes de développement agiles.
+
+
+
+
+La figure \ref{fig: cascade} présente la methode traditionnelle de gestion de projet (cascade).
+
+% On peut ajouter une figure en utilisant le syntaxe suivant:
+\begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=0.4\columnwidth]{img/cascade.pdf}}
+\caption{Methode traditionnelle de gestion de projet\cite{webArticle5}}
+\label{fig: cascade}
+\end{figure}
+
+
+
+
+
+
+\subsubsection{La Méthodologie Agile  :}
+
+Une méthode Agile \cite{webArticle1} est une approche itérative et collaborative, capable de prendre en compte les besoins initiaux du client et ceux liés aux évolutions, si le client change d'avis, l'équipe en discute au prochain sprint et les taches sont adaptées pour le nouveau besoin. La méthode Agile se base sur un cycle de développement qui porte le client au centre. Le client est impliqué dans la réalisation du début à la fin du projet. Grâce à la méthode agile le demandeur obtient une meilleure visibilité de la gestion des travaux qu’avec une méthode classique
+
+\subparagraph{Les valeurs agiles du manifeste agile \cite{webArticle1} }\hfill
+
+\begin{itemize}
+    \item 	Les individus et leurs interactions plus que les processus et les outils.
+\item	Des logiciels opérationnels plus qu’une documentation exhaustive.
+\item	La collaboration avec les clients plus que la négociation contractuelle.
+\item	L’adaptation au changement plus que le suivi d’un plan.
+
+\end{itemize}
+
+
+
+
+\subsubsection{Comparaison  :}
+Le tableau \ref{tab:Méthodologie de travail} Le tableau comparatif de méthodologie de travail permet de mettre en évidence les différences entre la méthodologie traditionnelle et les méthodes agiles.
+
+
+\begin{longtable}[c]{
+    |p{.50\textwidth}
+    |p{.50\textwidth}|
+}
+  \caption{Tableau comparatif de Méthodologie de travail}
+    \label{tab:Méthodologie de travail}\\
+\hline
+1.	Les méthodes traditionnelles 
+
+ & 	2.	Les méthodes agiles  \\
+\hline
+•	Non-itératif	
+ & •	Itératif
+ \\
+\hline
+•	Le client n'est pas obligé d'être très présent
+	 & •	Le client est bien présent
+ \\
+\hline
+•	Être certain que le besoin est clair Si le besoin du client a changé pendant la phase de réalisation du projet, c'est compliqué de faire machine arrière
+	 & •	On construit l'application au fur et à mesure et crée des livraisons intermédiaires
+
+ \\
+\hline
+•	Réaliser le projet et le livrer au client à la toute fin
+	 & •	Réaliser le projet sous forme de petits lots
+
+ \\
+\hline
+•	Difficile quand il s'agit d'enlever une brique complète ou bien de la refaire autrement
+	 & • libertés s'il souhaite changer une fonctionnalité ou demander une évolution non pensée au début du projet \\
+\hline
+\end{longtable}
+
+
+
+
+
+
+
+
+\subsection{La méthode choisie SCRUM }
+
+Le principe de la méthodologie SCRUM est de développer un logiciel de manière incrémentale
+en maintenant une liste totalement transparente des demandes d'évolutions ou de corrections à
+implémenter. Avec des livraisons très fréquentes, toutes les 4 semaines en moyenne, le client
+reçoit un logiciel fonctionnel à chaque itération. Plus nous avançons dans le projet, plus le
+logiciel est complet et possède toujours de plus en plus de fonctionnalités. Pour cela, la méthode
+s'appuie sur des développements itératifs à un rythme constant d'une durée de 2 à 4 semaines.\cite{webArticle5}
+
+
+La figure \ref{fig: cycle de vie scrum} présente le cycle de vie dans le cadre de travail scrum.
+
+% On peut ajouter une figure en utilisant le syntaxe suivant:
+\begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/cycle2.pdf}}
+\caption{Cycle de vie scrum}
+\label{fig: cycle de vie scrum}
+\end{figure}
+
+
+
+\subsubsection{Organisation }
+
+Le tableau \ref{tab:Les rôles clés dans le cadre de travail Scrum} représente les différents rôles impliqués dans le cadre de travail Scrum, une méthode agile de gestion de projets.
+
+
+\begin{longtable}[c]{
+    |p{.20\textwidth}
+    |p{.50\textwidth}|
+}
+  \caption{Les rôles clés dans le cadre de travail Scrum}
+    \label{tab:Les rôles clés dans le cadre de travail Scrum}\\
+\hline
+Représentant 
+
+ & 		Rôle  \\
+\hline
+
+
+Le Scrum Master	
+
+ & •	Aide à animer la mêlée (Scrum) pour l'équipe dans son ensemble en s'assurant que le Framework Scrum est respecté
+
+
+
+
+ \\
+\hline
+Équipe de développement	
+
+	 & •	C'est un ensemble organisé de personnes qui participent à la réalisation d'un projet, suivant les principes du cadre de travail Scrum.
+
+
+
+ \\
+\hline
+Le Product Owner (PO)	
+
+	 & 	•	 est un chef de projet en mode agile. Il est en charge de satisfaire les besoins des clients en menant à bien la livraison d’un produit de qualité. Il sert d’interface entre l’équipe technique, l’équipe marketing et les clients. Au sein de son groupe de travail, il est le premier responsable de la conception du produit.
+
+ \\
+\hline
+
+\end{longtable}
+
+\subsection{Langage de modélisation UML}
+Le langage de modélisation unifié (UML) \cite{webArticle6} a été développé pour établir un langage de modélisation visuel commun pour l’architecture, la conception et la mise en œuvre de la structure et du comportement des grands systèmes logiciels. UML a des applications en dehors du développement logiciel, comme les processus industriels.
+
+Il se compose de nombreux types de diagrammes et est similaire aux plans utilisés dans d’autres domaines. Les diagrammes UML, en général, décrivent les limites, la structure et le comportement d’un système, ainsi que les objets qu’il contient.
+
+\textbf{Les diagrammes UML les plus utilisés :}
+\begin{itemize}
+
+\item 	Diagrammes de cas d’utilisation : un diagramme de cas d’utilisation permet d’identifier les cas d’utilisations, les acteurs et les relations entre les cas d’utilisations et les acteurs. En faite c’est une représentation des fonctionnalités du système selon le point de vue utilisateur.
+
+\item 	Diagrammes de classes : un diagramme de classe exprime de manière générale la structure statique d’un système en termes de classes et des relations entre ces dernières.
+
+\item 	Diagrammes de séquences : un diagramme de séquences permet de représenter l’interaction des objets en précisant la chronologie des échanges de flux de messages selon un point de vue temporel.
+    
+\end{itemize}
+\section*{Conclusion}
+    Ce chapitre est une partie introductive de notre projet, au cours duquel nous avons présenté le cadre général de notre travail. Nous avons introduit, en premier lieu, l’organisme d’accueil, ensuite, nous avons cité les solutions existantes et critiqué l’existant, puis, nous avons proposé une solution et enfin nous avons mis l’accent sur la méthode du travail adoptée.
+
+   

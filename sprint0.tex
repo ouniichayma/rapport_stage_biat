@@ -1,0 +1,687 @@
+\chapter{Sprint 0 : Préparation des bases du projet}
+
+\section*{Introduction}
+    Ce chapitre vise à capter les besoins ainsi qu'à identifier les rôles des utilisateurs qui utilisent
+l’application et préparer le plan de réalisation de notre projet. Dans un premier lieu, nous
+commençons par définir les acteurs, par la suite nous spécifions les besoins fonctionnels et non
+fonctionnels. Au niveau de la deuxième partie nous présentons le Backlog Product et
+l’architecture technique de notre application, ainsi que le diagramme de cas d’utilisation global.
+Enfin, nous décrivons l’environnement de développement et les technologies utilisées.
+
+% Une section
+\section{Spécification des besoins}
+
+  \subsection{Identification des acteurs}
+
+Un acteur représente une personne ou un autre système informatique qui interagit avec l’application pour bénéficier de ses services. 
+
+
+\begin{itemize}[label=$\star$]
+   
+   \item  Administrateur : Il possède les privilèges les plus élevés et peut gérer l’ensemble du système, y compris les utilisateurs, les déclarations d’objets et les paramètres de la plateforme.
+
+
+
+ \item  Visiteur :Personne non inscrite qui peut uniquement consulter les objets trouvés et les déclarations publiques.
+
+ \item user :Toute personne inscrite sur la plateforme qui peut déclarer un objet perdu ou trouvé, effectuer des recherches et suivre les correspondances.
+
+
+    
+\end{itemize}
+
+
+
+
+
+
+  
+
+  \subsection{Description des besoins fonctionnels}
+
+
+Notre application web comporte trois parties et devra couvrir principalement les besoins fonctionnels en fonction de chaque acteur suivants :
+\newline
+\newline
+\newline
+\textcolor{blue}{\textbf{Partie Administrateur :}}
+L’administrateur doit s’authentifier pour accéder aux fonctionnalités suivantes :
+
+\begin{itemize}
+    \item Gérer les utilisateurs .
+\item Gérer les objets perdus .
+\item Gérer les objets trouvés .
+\item valider justifacatifs.
+\item Gérer les notifications .
+
+\end{itemize}\hfill
+
+
+
+
+\textcolor{blue}{\textbf{Partie user :}}
+Le user doit s’inscrire et s’authentifier pour accéder aux fonctionnalités suivantes :
+
+\begin{itemize}
+\item   Déclarer un objet perdu (description détaillée, photo, lieu estimé, date de perte).
+
+    \item  Déclarer un objet trouvé (description détaillée, photo, lieu de découverte, date).
+
+
+\item Rechercher un objet perdu dans la base de données
+
+\item   Être notifié en cas de correspondance avec un objet trouvé.
+
+\item  Soumettre un justificatif pour récupérer un objet trouvé.
+
+\end{itemize}\hfill
+
+
+
+
+
+\textcolor{blue}{\textbf{Partie visiteur :}}
+Un visiteur doit pouvoir accéder aux fonctionnalités suivantes :
+
+\begin{itemize}
+    \item Consulter la liste des objets trouvés
+
+
+\item Rechercher un objet dans la base de données.
+
+\item  Consulter la page d’informations sur la plateforme
+
+
+\end{itemize}\hfill
+
+
+
+
+
+
+
+   \subsection{Description des besoins non fonctionnels}
+
+Les besoins non-fonctionnels de notre système se décrivent comme suit : 
+\newline
+\textbf{Besoins de sécurité} : tous les accès aux différentes espaces doivent être protégées par un mot de passe et un privilège d’accès. Ainsi, il faut s’assurer des cryptages des données au niveau de la base de données.
+\newline
+\textbf{L’utilisabilité} :tous les standards d’ergonomies doivent être présents : interface utilisateur bien claire et simple dans l’utilisation.
+\newline
+\textbf{La fiabilité} :l’application doit toujours donner des résultats corrects aux clients.
+\newline
+\textbf{La maintenabilité} :Les codes sources des modules développés doivent êtres indentés et compréhensibles pour pouvoir les maintenir d'une façon rapide et facile et que l’application doit être facile à évoluer et s’adapter aux changements (Facilité d’analyse, facilité de modification, stabilité. testabilité)
+
+
+
+
+
+
+
+
+\begin{longtable}{|c|p{0.4\textwidth}|c|c|c|c|}
+
+\caption{Backlog Product}
+\label{tab:Backlog Product}\
+\hline
+id\cellcolor[HTML]{FFFC9E} & USER STORY (DESCRIPTION)\cellcolor[HTML]{68CBD0} & PRIORITE\cellcolor[HTML]{68CBD0} & ESTIMATION\cellcolor[HTML]{68CBD0} & RISQUE \cellcolor[HTML]{68CBD0} & Sprint\cellcolor[HTML]{68CBD0} \
+\hline
+\endhead
+
+1\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir m’authentifier pour accéder au tableau de bord. & Haute & 8 Heures & 20 & 1 \
+\hline
+2\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir gérer les utilisateurs (ajout, modification, suppression). & Haute & 16 Heures & 30 & 1 \
+\hline
+3\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir gérer les objets perdus (validation, suppression). & Haute & 16 Heures & 30 & 2 \
+\hline
+4\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir gérer les objets trouvés (validation, suppression). & Haute & 16 Heures & 30 & 2 \
+\hline
+5\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir valider les justificatifs soumis par les utilisateurs. & Haute & 12 Heures & 40 & 2 \
+\hline
+6\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir gérer les notifications (envoi, suppression). & Moyenne & 12 Heures & 20 & 3 \
+\hline
+7\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir m’inscrire sur la plateforme. & Haute & 12 Heures & 30 & 1 \
+\hline
+8\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir m’authentifier pour accéder à mon espace personnel. & Haute & 8 Heures & 20 & 1 \
+\hline
+9\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir déclarer un objet perdu (description, photo, lieu, date). & Haute & 16 Heures & 40 & 2 \
+\hline
+10\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir déclarer un objet trouvé (description, photo, lieu, date). & Haute & 16 Heures & 40 & 2 \
+\hline
+11\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir rechercher un objet perdu dans la base de données. & Haute & 12 Heures & 30 & 3 \
+\hline
+12\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir être notifié en cas de correspondance entre un objet perdu et un objet trouvé. & Haute & 16 Heures & 50 & 3 \
+\hline
+13\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir soumettre un justificatif pour récupérer un objet trouvé. & Haute & 12 Heures & 40 & 3 \
+\hline
+14\cellcolor[HTML]{FFFC9E} & En tant que visiteur, je dois pouvoir consulter la liste des objets trouvés. & Moyenne & 8 Heures & 20 & 1 \
+\hline
+15\cellcolor[HTML]{FFFC9E} & En tant que visiteur, je dois pouvoir rechercher un objet dans la base de données. & Moyenne & 12 Heures & 30 & 2 \
+\hline
+16\cellcolor[HTML]{FFFC9E} & En tant que visiteur, je dois pouvoir consulter la page d’informations sur la plateforme. & Faible & 8 Heures & 10 & 1 \
+\hline
+17\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir utiliser un système NLP pour faire correspondre les objets perdus et trouvés. & Haute & 24 Heures & 60 & 4 \
+\hline
+18\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir utiliser un système de reconnaissance d’images pour faire correspondre les objets perdus et trouvés. & Haute & 24 Heures & 60 & 4 \
+\hline
+19\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir extraire et manipuler des données statistiques via Selenium. & Moyenne & 16 Heures & 50 & 4 \
+\hline
+20\cellcolor[HTML]{FFFC9E} & En tant qu'utilisateur, je dois pouvoir modifier mes informations personnelles (profil). & Moyenne & 12 Heures & 30 & 3 \
+\hline
+
+
+2\cellcolor[HTML]{FFFC9E} & En tant qu'admin, je dois pouvoir générer des rapports statistiques sur les objets perdus/trouvés. & Moyenne & 16 Heures & 40 & 4 \
+
+\hline
+
+\end{longtable}
+
+
+
+
+        
+% Une deuxième section
+\section{Planification des Sprints}
+C’est l’activité qui consiste à déterminer et à ordonnancer les tâches du projet, à estimer leurs
+charges et à déterminer les profils nécessaires à leur réalisation. La planification de ce projet
+consiste principalement en trois étapes menées en parallèle avec notre développement pour
+s’assurer de bon fonctionnement de ce dernier.
+Les objectifs du planning sont les suivants :
+\begin{itemize}
+    \item Déterminer si les objectifs sont réalisés ou dépassés
+    \item Suivre et communiquer l’avancement du projet
+    \item Affecter les ressources aux tâches
+\end{itemize}\hfill
+
+ Nous terminons avec le planning de notre projet. La planification est sous la forme d’un Diagramme de Gantt \ref{fig: Diagramme de Gantt} ci-dessous :
+ \begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=1\columnwidth]{ISI-LaTeX-Template-master/img/gantt4.png}}
+\caption{Diagramme de Gantt}
+\label{fig: Diagramme de Gantt}
+\end{figure}
+ 
+\newpage
+\section{Diagramme de cas d’utilisation global}
+   
+
+
+
+l'image \ref{fig: Diagramme de cas d'utilisation} montre un diagramme de cas d'utilisation  donner une vision globale du comportement fonctionnel d'un système logiciel. :
+ \begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/conception/lost and found.png}}
+\caption{Diagramme de cas d'utilisation}
+\label{fig: Diagramme de cas d'utilisation}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Diagramme de classe global}
+   
+
+
+
+l'image \ref{fig: Diagramme de classe} représente les classes du système, leurs attributs, leurs relations et leurs méthodes. Il met l'accent sur la structure statique du système et la façon dont les différentes classes interagissent les unes avec les autres:
+\begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=1.1\columnwidth, height=15cm]{ISI-LaTeX-Template-master/img/class1.png}}
+\caption{Diagramme de classe}
+\label{fig: Diagramme de classe}
+\end{figure}
+
+
+
+
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+\section{Architecture globale}
+    \subsection{Architecture MVC }
+
+Notre application a été développé sous l’architecture MVC \cite{webArticle7} :
+
+C’est un modèle d’architecture qui cherche à séparer nettement les couches de présentation (UI ), métier (BLL ) et d’accès aux données
+(DAL). Le but étant d’avoir une dépendance minimale entre les différentes
+couches de l’application ; ainsi les modifications effectuées sur n’importe quelle couche de
+l’application n’affectent pas les autres couches.
+\begin{itemize}
+   
+
+ \item  \textbf{Model }: c’est le noyau de l’application qui gère les données, permet de récupérer les
+informations dans la base de données, de les organiser pour qu’elles puissent ensuite être
+traitées par le contrôleur.
+ \item  \textbf{View } : c’est un composant graphique de l’interface qui permet de présenter les données du
+modèle à l’utilisateur.
+ \item  \textbf{Contrôleur} : c’est un composant responsable des prises de décision, gère la logique du code
+qui prend des décisions, il est l’intermédiaire entre le modèle et la vue.
+\end{itemize}
+
+
+
+
+ \begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/conception/model mvc.jpg}}
+\caption{Le Modèle MVC}
+\label{fig: Le Modèle MVC}
+\end{figure}
+
+
+
+
+\newpage
+    
+    \subsection{Architecture 3-tiers}
+
+    Afin de réaliser notre projet, nous avons opté pour une architecture 3-tiers, illustrés dans la Figure \ref{fig: Architecture physique}:
+    \begin{itemize}[label=$\circ$]
+   
+\item 	Le premier tiers est la couche présentation associée au client qui dispose d'un navigateur web et accède à l’application. Il s‘agit d‘un ensemble de page web.
+\item 	  Le 2ème tiers est la couche métier correspond à la partie fonctionnelle de l'outil qui est déployée dans le serveur d'application et qui est chargé de fournir la ressource mais faisant appel à un autre serveur. 
+\item 	 Le 3ème tiers est la couche accès aux données, elle permet de fournir au serveur d'application les données dont il a besoin.
+\item 	Mise en place des Environnements Angular comme Front-End et dotnet core comme Back-End. Avec interconnexion avec MySQL comme base de données  et les relations de Angular.
+     
+    \end{itemize}
+ \begin{figure}[htpb]
+\centering
+\frame{\includegraphics[width=1\columnwidth]{img/conception/archi phys.png}}
+\caption{Architecture physique}
+\label{fig: Architecture physique}
+\end{figure}
+\newpage
+
+  \section{ Les environnements  logiciels}
+  Dans cette partie, nous présenterons l'environnement logiciel relatif à la réalisation
+de l'application.
+
+
+    \subsection{Environnement logiciel et choix technologiques}
+
+\subsubsection{Langages}
+
+Dans le tableau \ref{tab:langage} suivant, Il y’a une description des langages utilisés lors du développement de l’application.
+
+
+
+\begin{longtable}[c]{
+|p{.20\textwidth}
+|p{.60\textwidth}|
+}
+\caption{Les langages utilisés}
+\label{tab:langage}\\
+\hline
+langages& Description \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.17\textwidth]{img/tchnologie/html4.png}} &
+\textbf{Hypertext Markup Language} (HTML), est un langage de balisage utilisé pour la création de pages web, permettant
+notamment de définir des liens hypertextes.\cite{webArticle2} 
+
+\vspace{0.5cm} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.15\textwidth]{img/tchnologie/css.png}}
+& \textbf{Les feuilles de style en cascade} généralement appelées CSS de
+l'anglais Cascading Style Sheets.
+Le CSS (ou
+feuille de style), est un document au travers duquel j’ai défini le choix de couleurs, type de police, les positions....\cite{webArticle2} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.16\textwidth]{img/tchnologie/csharp.png}}
+& \textbf{ CSharp }est un langage de programmation utilisé principalement avec le framework .NET Core.[\cite{webArticle4} 
+\vspace{0.5cm} 
+ 
+\vspace{0.5cm}\\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/js2.png}}
+&\textbf{JavaScript} est un langage de programmation de scripts
+principalement employé dans les pages web interactives et à ce titre
+est une partie essentielle des applications web.  \cite{webArticle2} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/ts.png}}
+&\textbf{ TypeScript} est un langage de programmation libre et open source
+développé par Microsoft qui a pour but d'améliorer et de sécuriser
+la production de code JavaScript.\cite{webArticle2} 
+\vspace{0.5cm} \\
+\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/python.jpg}}
+&\textbf{ Python} est un langage de programmation interprété, multiparadigme et multiplateformes. Il favorise la programmation impérative structurée, fonctionnelle et orientée objet. Il est doté d'un typage dynamique fort, d'une gestion automatique de la mémoire par ramasse-miettes et d'un système de gestion d'exceptions.\cite{webArticle3} 
+\vspace{0.5cm} \\
+\hline
+
+\end{longtable}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{Framework}
+Dans le tableau \ref{tab:Framework utilisee}, Il y’a une description des framework utilisés lors du développement de l’application.
+
+
+
+
+
+\begin{longtable}[c]{
+|p{.20\textwidth}
+|p{.60\textwidth}|
+}
+\caption{Les Framework utilisés}
+\label{tab:Framework utilisee}\\
+\hline
+Framework& Description \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.15\textwidth]{img/tchnologie/angular.png}} &
+\textbf{Angular} est un Framework basé sur TypeScript coté client qui est utilisé pour créer des applications Web dynamiques. .\cite{webArticle2} 
+
+\vspace{0.5cm} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.15\textwidth]{img/tchnologie/dotnet.png}}
+& \textbf{.NET Core} est un framework open-source pour le développement d'applications backend modernes.\cite{webArticle7}
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.13\textwidth]{img/tchnologie/selinuim.png}}
+& \textbf{Selenium}  est un framework de test automatisé populaire utilisé pour tester les applications web. Il permet de simuler les interactions d'un utilisateur avec un navigateur web, telles que la saisie de texte, le clic sur des boutons et la navigation entre les pages.\cite{webArticle8} 
+
+ 
+\vspace{0.5cm}\\
+
+\hline
+
+\end{longtable}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{Bibliothèques}
+
+
+Dans le tableau \ref{tab:Bibliothèques} suivant, Il y’a une description des Bibliothèques utilisés lors du développement de l’application.
+
+
+
+\begin{longtable}[c]{
+|p{.20\textwidth}
+|p{.60\textwidth}|
+}
+\caption{Les Bibliothèques utilisés}
+\label{tab:Bibliothèques}\\
+\hline
+Bibliothèques & Description \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.17\textwidth]{img/tchnologie/bootstrap.jpg}} &
+\textbf{Bootstrap} est une compilation de plusieurs éléments et fonctions web design personnalisables, le tout
+emballé dans un seul et mêmeoutil. Ces éléments sont
+une combinaison de HTML, CSS et JavaScript. C’est l'un des projets les plus populaires sur la plate-forme de gestion de développement GitHub.\cite{webArticle2} 
+
+
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.17\textwidth]{img/tchnologie/mato.png}} &
+\textbf{Matplotlib} est une bibliothèque du langage de programmation Python destinée à tracer et visualiser des données sous forme de graphiques.\cite{webArticle8} 
+
+
+\vspace{0.5cm} \\
+
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.17\textwidth]{img/tchnologie/pandas.png}} &
+\textbf{Pandas} est une bibliothèque populaire en Python utilisée pour la manipulation et l'analyse des données. Elle fournit des structures de données puissantes, telles que les DataFrames, qui permettent de gérer et de manipuler facilement des jeux de données tabulaires..\cite{webArticle8} 
+
+
+\vspace{0.5cm} \\
+
+
+\hline
+\end{longtable}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+
+\subsubsection{Logiciels}
+
+Dans le tableau \ref{tab:Logiciels} suivant, Il y’a une description des Logiciels utilisés lors du développement de l’application.
+
+
+
+\begin{longtable}[c]{
+|p{.20\textwidth}
+|p{.60\textwidth}|
+}
+\caption{Les Logiciels utilisés}
+\label{tab:langage}\\
+\hline
+Logiciels & Description \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.17\textwidth]{img/tchnologie/springtools.jpg}} &
+\textbf{ Spring Tools 4} est la nouvelle génération d'outils Spring pour votre environnement de codage préféré. En grande partie reconstruit à partir de zéro, il fournit un support de classe mondiale pour le développement d'applications d'entreprise basées sur Spring, que
+vous préfériez Eclipse, Visual Studio Code ou Theia IDE.\cite{webArticle9} 
+
+\vspace{0.5cm} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.15\textwidth]{img/tchnologie/vsc.jpg}}
+& \textbf{Visual Studio Code} est un éditeur de code extensible
+développé par Microsoft par Windows, Linux et MacOs.\cite{webArticle4} 
+\vspace{0.5cm} 
+\vspace{0.5cm} 
+\vspace{0.5cm} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.15\textwidth]{img/tchnologie/edge.jpg}}
+& \textbf{ Microsoft Edge} est un navigateur web développé par Microsoft, et il est disponible sur les principales plateformes, notamment Windows, macOS, iOS et Android. Il est basé sur le projet open-source Chromium, qui est également à la base de Google Chrome, Opera et d'autres navigateurs.\cite{webArticle2} 
+
+ 
+\vspace{0.5cm}\\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/img/exel.png}}
+&\textbf{Excel} est un logiciel de la suite bureautique Office de Microsoft et permet la création de tableaux, de calculs automatisés, de plannings, de graphiques et de bases de données. On appelle ce genre de logiciel un "tableur".\cite{webArticle8} 
+
+
+\vspace{0.5cm} \\
+
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/postman2.png}}
+&\textbf{ Postman }est actuellement l'un des outils les plus populaires utilisés dans les tests d'API. Il a commencé en 2012 en tant que projet
+parallèle d'Abhinav Asthana pour simplifier le flux de travail de
+l'API dans les tests et le développement. API signifie Application
+Programming Interface qui permet aux applications logicielles de
+communiquer entre elles via des appels API. \cite{webArticle9} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/xamp.png}}
+&\textbf{ XAMPP} est un ensemble de logiciels permettant de mettre en place un serveur Web local, un serveur FTP et un serveur de messagerie
+électronique. Il s'agit d'une distribution de logiciels libres offrant
+une bonne souplesse d'utilisation, réputée pour son installation
+simple et rapide.. \cite{webArticle2} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.16\textwidth]{img/tchnologie/github.png}}
+&\textbf{Github}  est une entreprise de développement et services
+logiciels sise aux Etats-Unis.
+Github développe notamment la plateforme Github,
+l’éditeur de texte Atom ou encore la structure Electron..\cite{webArticle4} 
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/gitbash.png}}
+&\textbf{Git Bash} une application pour les environnements Microsoft
+Windows qui fournit une couche d'émulation pour une expérience
+de ligne de commande Git. Bash est un acronyme pour Bourne
+Again Shell. Un shell est une application de terminal utilisée pour
+s'interfacer avec un système d'exploitation via des commandes
+écrites.\cite{webArticle4} 
+
+
+\vspace{0.5cm} \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.2\textwidth]{img/tchnologie/lucid.png}}
+&\textbf{ Lucidchart} est une plateforme de collaboration en
+ligne, basée sur le cloud, permettant la création de
+diagrammes et la visualisation de données et autres
+schémas conceptuels..\cite{webArticle2} 
+\vspace{0.5cm} \\
+
+\hline
+
+\end{longtable}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{Serveurs}
+
+
+Dans le tableau \ref{tab:Bibliothèques} suivant, Il y’a une description des Serveurs utilisés lors du développement de l’application.
+
+
+
+\begin{longtable}[c]{
+|p{.20\textwidth}
+|p{.60\textwidth}|
+}
+\caption{Les Serveurs utilisés}
+\label{tab:Serveurs}\\
+\hline
+Serveurs & Description \\
+\hline\newline
+\multirow{2}{*}{\includegraphics[width=0.17\textwidth]{img/tchnologie/mysql.png}} &
+\textbf{MySQL} est un serveur de bases de données
+relationnelles développé dans un souci de performances élevées en
+lecture, ce qui signifie qu'il est davantage orienté vers le service de
+données déjà en place que vers celui de mises à jour fréquentes et
+fortement sécurisées. Il est multi-thread et multi-utilisateur.\cite{webArticle2} 
+
+\vspace{0.5cm} 
+\vspace{0.5cm} \\
+\hline
+
+\end{longtable}
+
+
+
+
+
+
+  
+\section*{Conclusion}
+   L'objectif de ce chapitre était de décrire les solutions techniques possibles et les choix qui ont
+été faits pour aider à comprendre et mettre en œuvre notre projet. Le chapitre suivant couvrira
+les détails du premier sprint du point de vue des spécifications, de la conception et de la
+réalisation.
+
+
+
+
+
+
+
+

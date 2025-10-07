@@ -1,0 +1,237 @@
+
+
+
+
+
+\chapter{Release 2 – Supervision et Gestion Avancée}
+
+
+
+% Une section
+
+% Exemple d'une section qui porte une référence à une bibliographie
+% NB: il faut bien suivre le syntaxe pour ne pas tomber dans le cas où il y a une référence dans la table des matières.
+
+\section*{Introduction}
+Ce chapitre présente la deuxième release majeure du projet, couvrant les sprints 5 à 8. Alors que la Release 1 se concentrait sur le parcours client et le traitement opérationnel des dossiers, cette release étend les fonctionnalités aux rôles de supervision et d'administration. L'objectif est de fournir aux chefs d'agence les outils nécessaires pour manager leurs équipes commerciales et d'offrir aux administrateurs un contrôle complet sur la plateforme, incluant la gestion des utilisateurs, des agences et la génération de rapports stratégiques.
+
+\section{Sprint 5 : Gestion d'Équipe et Supervision par le Chef d'Agence}
+Dans cette section, nous présentons les fonctionnalités dédiées au chef d'agence pour superviser et optimiser le travail de son équipe commerciale.
+\subsection{Objectifs du sprint 5}
+L'objectif de ce sprint est de doter le chef d'agence d'un dashboard de supervision lui permettant de répartir efficacement la charge de travail parmi ses commerciaux et de monitorer leurs performances. Ce module introduit une règle métier cruciale : un chef d'agence ne peut assigner des comptes et superviser que les commerciaux appartenant à sa propre agence, garantissant ainsi une structure organisationnelle claire et sécurisée.
+
+\subsection{Backlog du sprint 1}
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endfirsthead
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+19 & En tant que chef d'agence, je dois pouvoir assigner des comptes clients aux commerciaux de mon agence pour répartir la charge de travail. & Haute & 3 \
+\hline
+20 & En tant que chef d'agence, je dois pouvoir gérer les comptes commerciaux de mon agence (consultation, suspension). & Haute & 3.5 \
+\hline
+21 & En tant que chef d'agence, je dois pouvoir rechercher des commerciaux dans mon agence par nom, email ou statut. & Moyenne & 2.5 \
+\hline
+30 & En tant que commercial, je dois pouvoir consulter mes statistiques personnelles (nombre de dossiers traités, taux de validation, etc.). & Moyenne & 3 \
+\hline
+\caption{Backlog du Sprint 5}
+\end{longtable}
+
+\subsection{Spécification des besoins fonctionnels}
+La figure \ref{fig:UC_sp5} représente le diagramme de cas d'utilisation du module "Supervision d'agence", mettant en évidence les interactions entre le chef d'agence, les commerciaux de son agence et les comptes clients.
+\subsection{Diagrammes dynamiques}
+
+\subsubsection{Diagramme de séquence "Assignation d'un compte client à un commercial"}
+Ce diagramme illustre le processus complet d'assignation : le chef d'agence consulte la liste des comptes non assignés, sélectionne un commercial dans sa liste d'équipe, et le système met à jour les relations tout en notifiant le commercial concerné.
+
+
+\subsection{Réalisation}
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/chef_agence_dashboard.png}}
+\caption{Dashboard du chef d'agence avec vue d'ensemble de l'équipe et des comptes assignés}
+\label{fig:cap_chef_dashboard}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/assignation_compte.png}}
+\caption{Interface d'assignation d'un compte client à un commercial de l'agence}
+\label{fig:cap_assignation}
+\end{figure}
+
+\section{Sprint 6 : Administration Centrale et Gestion des Agences}
+Ce sprint élargit le périmètre fonctionnel à l'administration centrale du système, permettant la gestion à l'échelle de l'organisation.
+\subsection{Objectifs du sprint 6}
+L'objectif est de fournir à l'administrateur système le contrôle global sur la plateforme. Cela inclut la gestion des comptes utilisateurs de tous rôles, la création et configuration des agences, et l'affectation du personnel selon une logique régionale. Des outils de suivi des performances par agence sont également implémentés pour les chefs d'agence.
+
+\subsection{Backlog du sprint 6 }
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endfirsthead
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+22 & En tant qu'admin, je dois pouvoir gérer tous les utilisateurs du système (approbation, désapprobation, suspension des comptes). & Haute & 4 \
+\hline
+23 & En tant qu'admin, je dois pouvoir créer, modifier et désactiver les agences de la banque. & Haute & 4.5 \
+\hline
+24 & En tant qu'admin, je dois pouvoir affecter les membres du personnel (commerciaux, chefs d'agence) aux agences de leur région. & Haute & 3.5 \
+\hline
+31 & En tant que chef d'agence, je dois pouvoir superviser les performances globales de mon équipe (tableaux de bord agrégés). & Haute & 4 \
+\hline
+\caption{Backlog du Sprint 6}
+\end{longtable}
+
+
+
+
+
+
+\subsection{Spécification des besoins fonctionnels}
+Le diagramme de cas d'utilisation de l'administration centrale a été conçu pour montrer l'étendue des privilèges administrateur, incluant la gestion multi-agences et la supervision hiérarchique.
+
+\subsection{Diagrammes dynamiques}
+\subsubsection{Diagramme d'activité "Processus complet de création d'une agence"}
+Ce diagramme décrit le workflow depuis l'initiation par l'admin : saisie des informations de l'agence (nom, adresse, région), validation des données, création dans le système, et enfin affectation du personnel chef d'agence.
+
+
+\subsection{Réalisation}
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/admin_gestion_utilisateurs.png}}
+\caption{Interface administrateur pour la gestion et l'approbation des utilisateurs}
+\label{fig:cap_admin_users}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/admin_gestion_agences.png}}
+\caption{Panel de gestion des agences avec possibilité de création et modification}
+\label{fig:cap_admin_agences}
+\end{figure}
+
+\section{Sprint 7 : Reporting et Analyse des Données}
+\subsection{Objectifs du sprint 7}
+L'objectif est de mettre en place un module de reporting solide permettant aux administrateurs et chefs d'agence de générer des rapports détaillés sur l'activité de la plateforme. Ces rapports, exportables dans différents formats, serviront à la fois au suivi opérationnel et à la prise de décision stratégique.
+
+\subsection{Backlog du sprint 7 }
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endfirsthead
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+25 & En tant qu'admin, je dois pouvoir générer des rapports PDF complets sur l'activité globale (ouvertures de comptes, performances par agence, etc.). & Haute & 5.5 \
+\hline
+26 & En tant qu'admin, je dois pouvoir exporter les données clients et les données d'activité dans différents formats (CSV, Excel) pour analyse externe. & Moyenne & 4 \
+\hline
+27 & En tant qu'admin, je dois pouvoir consulter des tableaux de bord statistiques avec des graphiques et indicateurs clés de performance. & Moyenne & 4 \
+\hline
+\caption{Backlog du Sprint 7}
+\end{longtable}
+
+
+
+
+
+\subsection{Réalisation}
+
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/rapport_pdf.png}}
+\caption{Extrait d'un rapport PDF généré automatiquement sur les performances mensuelles}
+\label{fig:cap_rapport_pdf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/tableau_bord_statistiques.png}}
+\caption{Tableau de bord administratif avec graphiques visuels}
+\label{fig:cap_stats_dashboard}
+\end{figure}
+
+
+
+
+
+
+
+
+
+\section{Fonctionnalités Avancées d'Administration}
+Ce sprint finalise la Release 2 avec des fonctionnalités de gestion et de contrôle pour les administrateurs.
+
+
+\subsection{Objectifs du sprint 8}
+L'objectif est d'implémenter des outils de gestion avancée permettant aux administrateurs d'effectuer des opérations complexes de maintenance et de recherche. Ces fonctionnalités offrent une flexibilité maximale dans la gestion quotidienne du système et de ses données.
+
+
+
+
+
+
+\subsection{ Backlog du sprint 8}
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endfirsthead
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+28 & En tant qu'admin, je dois pouvoir effectuer des recherches avancées multi-critères sur l'ensemble des données du système. & Moyenne & 4.5 \
+\hline
+29 & En tant qu'admin, je dois pouvoir modifier et supprimer des comptes utilisateurs en cas d'erreur ou de demande spécifique. & Haute & 3 \
+\hline
+\caption{Backlog du Sprint 8}
+\end{longtable}
+
+
+
+
+
+
+
+
+
+\subsection{Spécification des besoins fonctionnels}
+
+Diagramme d'activité "Processus de recherche avancée multi-critères"
+Ce diagramme détaille le flux de sélection des critères de recherche (date, type d'utilisateur, agence, statut), l'exécution de la requête, et le filtrage et présentation des résultats.
+
+\subsection{Réalisation}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/recherche_avancee.png}}
+\caption{Interface de recherche avancée avec multiples critères de filtrage}
+\label{fig:cap_recherche_avancee}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\columnwidth]{img/gestion_avancee_comptes.png}}
+\caption{Panel de gestion avancée des comptes avec options de modification et suppression}
+\label{fig:cap_gestion_avancee}
+\end{figure}
+
+
+
+
+
+
+\section*{Conclusion}
+Avec l'achèvement de cette deuxième release, la plateforme bancaire dispose désormais de toutes les fonctionnalités nécessaires pour opérer à pleine échelle. La Release 2 a complété l'écosystème en ajoutant les couches de supervision et d'administration, créant ainsi une hiérarchie fonctionnelle complète : du traitement opérationnel par les commerciaux, en passant par la gestion d'équipe par les chefs d'agence, jusqu'au contrôle global par les administrateurs. Les outils de reporting et de recherche avancée fournissent la visibilité nécessaire pour piloter la performance et prendre des décisions éclairées. L'architecture respecte strictement les règles métier de sécurité et de gouvernance, particulièrement dans la séparation des rôles et la gestion hiérarchique des agences. La plateforme est maintenant prête pour la mise en production et les releases futures d'optimisation.

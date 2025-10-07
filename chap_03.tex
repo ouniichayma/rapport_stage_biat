@@ -1,0 +1,244 @@
+\chapter{ Release 1 – Parcours Client et Traitement des Dossiers
+ }
+
+ 
+
+\section*{Introduction}
+Ce chapitre présente les différentes étapes de réalisation de la première release du projet, comprenant les sprints 1 à 4. Cette release a pour objectif de mettre en place les fonctionnalités de base de la plateforme, permettant au client de déposer une demande de compte bancaire de manière autonome et au commercial de traiter et de valider ce dossier. Elle constitue le cœur métier de notre application. Un accent particulier a été mis sur la fluidité du parcours client, qui intègre désormais le dépôt des documents et la signature électronique directement dans le processus de demande, ainsi que sur un système de validation rigoureux des comptes pour garantir la sécurité et la conformité.
+
+\section{Sprint 1 : Authentification, Inscription et Validation des Comptes}
+Dans cette section, nous allons présenter les différentes étapes de la réalisation du premier sprint, qui pose les fondations de la sécurité et de l'accès à l'application.
+
+\subsection{Objectifs du sprint 1}
+L’objectif de ce premier sprint est de développer le module « Authentification et Inscription », qui est la porte d'entrée de l'application. Il permet aux clients de créer un compte et de s'authentifier de manière sécurisée. Une attention particulière a été portée sur la validation des emails pour les clients et l'approbation manuelle par l'administrateur pour tous les autres rôles (commercial, chef d'agence), garantissant ainsi que seuls les utilisateurs autorisés puissent accéder à la plateforme.
+
+\subsection{Backlog du sprint 1}
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+\endfoot
+1 & En tant que client, je dois pouvoir m'inscrire. Mon compte doit être activé après validation de mon adresse émail & Haute & 3 \
+\hline
+2 & En tant qu'utilisateur, je dois pouvoir m'authentifier. Si mon email n'est pas validé (client) ou si mon compte n'est pas approuvé par l'admin (autres rôles), l'accès m'est refusé. & Haute & 2 \
+\hline
+3 & En tant qu'utilisateur, je dois pouvoir me déconnecter. & Faible & 0.5 \
+\hline
+
+4 & En tant que client, je dois pouvoir vérifier mon compte via email de validation. & Haute & 2 \
+\hline
+
+\caption{Backlog du Sprint 1}
+\end{longtable}
+
+\subsection{Spécification des besoins fonctionnels}
+La figure \ref{fig:UCsp1} représente le diagramme de cas d'utilisation du module "Authentification et Inscription", incluant 
+les cas de validation email et d'approbation administrateur.
+
+\subsection{Diagrammes dynamiques}
+
+\subsubsection{Diagramme de séquence "Tentative de connexion avec compte non validé"}
+Ce diagramme illustre le scénario où un client tente de se connecter si ces la première login il valide son émail  et acceder au ouverture de première compte si ce n’est pas la première login il se dirige vers dashboard client.
+
+\subsubsection{Diagramme de séquence "Tentative de connexion avec compte non validé"}
+Ce diagramme illustre le scénario où un commercial  dont le compte n'a pas encore été approuvé par l'administrateur tente de se connecter. Le système vérifie le statut isApproved de l'utilisateur et renvoie une erreur, l'empêchant d'accéder à l'application.
+
+\subsection{Réalisation}
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.7\columnwidth]{img/email_validation.png}}
+\caption{Email de validation envoyé après l'inscription d'un client}
+\label{fig:cap_email_val}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.7\columnwidth]{img/login_not_approved.png}}
+\caption{Message d'erreur à la connexion pour un compte commercial non approuvé}
+\label{fig:cap_login_error}
+\end{figure}
+
+\section{Sprint 2 : Ouverture de Premier Compte - Parcours Intégré}
+Dans cette section, nous présentons le cœur du parcours client : un processus unifié et séquentiel d'ouverture de compte.
+
+\subsection{Objectifs du sprint 2}
+L’objectif de ce sprint est de fournir au client une expérience fluide et guidée pour ouvrir son premier compte bancaire. Contrairement à une approche modulaire, le processus est séquentiel et intégré dans un même formulaire en plusieurs étapes : après une connexion réussie, un client sans compte existant est redirigé automatiquement vers cet assistant. Celui-ci guide l'utilisateur dans la complétion de son profil, le choix du type de compte, le dépôt des documents obligatoires et la signature électronique, le tout avant de soumettre la demande pour traitement.
+
+\subsection{Backlog du sprint 2 }
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+\endfoot
+5 & En tant que client à sa première connexion, je suis redirigé automatiquement vers l'assistant d'ouverture de compte. Je dois pouvoir compléter mon profil personnel et professionnel dans cet assistant. & Haute & 3 \
+\hline
+6 & Au sein du même assistant, je dois pouvoir uploader mes documents justificatifs (pièce d'identité, justificatif de domicile, etc.) comme une étape obligatoire. & Haute & 2 \
+\hline
+7 & Après validation des documents, je dois pouvoir signer électroniquement le contrat d'ouverture de compte directement dans le flux de l'assistant. & Haute & 3 \
+\hline
+10 & A la fin de l'assistant, je dois pouvoir soumettre ma demande complète (profil, documents, signature) pour création du compte. & Haute & 1 \
+\hline
+
+
+
+13 & En tant que client, je dois pouvoir télécharger le contrat de mon compte, incluant ma signature électronique et mon CIN. & Moyenne & 2 \
+\hline
+
+
+\caption{Backlog du Sprint 2}
+\end{longtable}
+
+\subsection{Spécification des besoins fonctionnels}
+Le diagramme de cas d'utilisation a été mis à jour pour refléter le flux linéaire et obligatoire du parcours de première ouverture de compte.
+
+\subsection{Diagrammes dynamiques}
+\subsubsection{Diagramme d'activité "Parcours de première connexion d'un client"}
+Ce nouveau diagramme est essentiel. Il décrit le flux de contrôle après la connexion :
+\begin{enumerate}
+\item L'utilisateur se connecte avec succès.
+\item Le système vérifie si le profil client est complet et s'il possède au moins un compte.
+\item Si non, il est redirigé vers l'assistant d'ouverture de premier compte.
+\item Les étapes de cet assistant (profil, documents, signature) sont obligatoires et séquentielles.
+\item Une fois le processus terminé, l'utilisateur est redirigé vers son dashboard avec un message de succès.
+\end{enumerate}
+
+\subsection{Réalisation}
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/assistant_step1_profile.png}}
+\caption{Étape 1 de l'assistant : Complétion du profil}
+\label{fig:cap_assistant1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/assistant_step2_docs.png}}
+\caption{Étape 2 de l'assistant : Dépôt des documents justificatifs}
+\label{fig:cap_assistant2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/assistant_step3_signature.png}}
+\caption{Étape 3 de l'assistant : Signature électronique du contrat}
+\label{fig:cap_assistant3}
+\end{figure}
+
+\section{Sprint 3 : Espace Client et Base du Traitement Commercial}
+\subsection{Objectifs du sprint 3}
+Ce sprint vise à fournir au client un dashboard pour suivre ses demandes et à donner au commercial les outils de base pour consulter les dossiers qui lui sont assignés. Une règle métier fondamentale est implémentée : un commercial ne peut agir que sur les dossiers des clients qui lui sont explicitement assignés.
+
+\subsection{Backlog du sprint 3 }
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+\endfoot
+
+9 & En tant que client, je dois pouvoir consulter l'état de mes demandes depuis mon dashboard. & Moyenne & 2 \
+\hline
+
+
+11 & En tant que client, je dois pouvoir gérer mes comptes bancaires existants (consultation des détails). & Haute & 3.5 \
+\hline
+
+12 & En tant que client, je dois recevoir un email de notification concernant l'état de mon compte et le commercial assigné. & Moyenne & 2 \
+\hline
+
+
+
+14 & En tant que commercial, je dois pouvoir uniquement consulter la liste des comptes/demandes qui m'ont été assignés. & Haute & 2 \
+\hline
+
+15 & En tant que commercial, je dois pouvoir valider ou rejeter uniquement les demandes de compte qui m'ont été assignées. & Haute & 3 \
+\hline
+\caption{Backlog du Sprint 3 }
+\end{longtable}
+
+\subsection{Réalisation}
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/commercial_dashboard_empty.png}}
+\caption{Vue du dashboard d'un commercial sans aucun client assigné}
+\label{fig:cap_commercial_empty}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/commercial_dashboard_assigned.png}}
+\caption{Vue du dashboard d'un commercial avec la liste des clients qui lui sont assignés}
+\label{fig:cap_commercial_assigned}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\section{Sprint 4 : Outils Avancés pour Commerciaux}
+Dans cette section, nous présentons l’amélioration d'efficacité et la fiabilité du traitement des dossiers.
+
+\subsection{Objectifs du sprint 2}
+Ce sprint a pour objectif d'équiper les commerciaux d'outils plus avancés pour améliorer l'efficacité et la fiabilité du traitement des dossiers. L'accent est mis sur l'automatisation partielle de la vérification des documents via une technologie OCR et sur l'amélioration de l'accessibilité de l'information grâce à des fonctionnalités de recherche et de génération de documents..
+
+
+
+
+
+
+
+
+3.4.2 Backlog du sprint 4
+\begin{longtable}{|m{1cm}|m{8cm}|m{2cm}|m{2cm}|}
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endfirsthead
+\hline
+\textbf{Id} & \textbf{Fonctionnalités} & \textbf{Priorité} & \textbf{Estimation (Jour)} \
+\hline
+\endhead
+16 & En tant que commercial, je dois pouvoir vérifier automatiquement les documents déposés par le client à l'aide d'un système OCR pour détecter les falsifications ou incohérences. & Haute & 5 \
+\hline
+17 & En tant que commercial, je dois pouvoir générer automatiquement le contrat pré-rempli pour le client après validation positive d'un dossier. & Moyenne & 4 \
+\hline
+18 & En tant que commercial, je dois pouvoir rechercher des comptes dans ma liste assignée par différents critères (nom, statut, type de compte, etc.). & Moyenne & 3.5 \
+\hline
+\caption{Backlog du Sprint 4}
+\end{longtable}
+
+
+
+
+
+
+\subsection{Spécification des besoins fonctionnels}
+
+Un diagramme de séquence détaillant le processus de vérification OCR a été créé. Il montre l'interaction entre le commercial, le système, et le service OCR externe, ainsi que le traitement des résultats (extraction de données, score de confiance, alertes).
+
+\subsection{Réalisation}
+
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.8\columnwidth]{img/ocr_verification_interface.png}}
+\caption{Interface de vérification des documents avec résultats OCR et indicateurs de confiance}
+\label{fig:cap_ocr_interface}
+\end{figure}
+
+
+
+
+
+
+
+\section*{Conclusion}
+Dans ce chapitre, nous avons détaillé la réalisation de la Release 1, qui jette les bases fondamentales de notre application. Les spécificités métier telles que le parcours intégré de première ouverture de compte, la validation stricte des emails et des comptes, le modèle de sécurité basé sur l'assignation des dossiers aux commerciaux, et l'introduction d'outils d'automatisation (OCR) ont été particulièrement mises en avant. Ces choix de conception garantissent une expérience utilisateur guidée, sécurisée, efficace et conforme aux processus bancaires. Les prochains chapitres (Release 2) aborderont les fonctionnalités dédiées à la supervision par le chef d'agence et à la gestion administrative complète du système.
